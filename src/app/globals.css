@@ -1,0 +1,594 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ==== Design tokens (OKLCH) - warm paper + ink + WhatsApp green ==== */
+  --color-cream: oklch(0.955 0.004 95);
+  --color-cream-light: oklch(0.973 0.003 95);
+  --color-paper: oklch(1 0 0);
+  --color-ink: oklch(0.19 0 0);
+  --color-ink-soft: oklch(0.46 0.008 110);
+  --color-ink-muted: oklch(0.61 0.008 110);
+  --color-lime: oklch(0.77 0.17 156);
+  --color-lime-bright: oklch(0.72 0.155 154);
+  --color-lime-soft: oklch(0.962 0.026 158);
+  --color-olive: oklch(0.54 0.115 155);
+  --color-olive-deep: oklch(0.42 0.09 155);
+  --color-brand: oklch(0.62 0.14 152);
+  --color-brand-soft: oklch(0.962 0.026 158);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Snappy motion: short ease-out entrances, ease-in-out moves */
+  --ease-auto: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.45, 0.05, 0.35, 0.95);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  /* Radix entrances/exits default to the ease-out curve */
+  --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Layered elevation: crisp contact shadow + soft ambient (no glow) */
+  --shadow-soft: 0 1px 2px oklch(0.19 0 0 / 0.05), 0 8px 24px -16px oklch(0.19 0 0 / 0.2);
+  --shadow-soft-lg:
+    0 1px 2px oklch(0.19 0 0 / 0.05),
+    0 4px 12px -4px oklch(0.19 0 0 / 0.07),
+    0 16px 40px -24px oklch(0.19 0 0 / 0.25);
+  /* Default card elevation: hairline contact + quiet ambient */
+  --shadow-card:
+    0 1px 1px oklch(0.19 0 0 / 0.04),
+    0 2px 6px -2px oklch(0.19 0 0 / 0.04),
+    0 12px 32px -20px oklch(0.19 0 0 / 0.12);
+  --glass: oklch(1 0 0 / 0.82);
+  --background: oklch(0.973 0.003 95);
+  --foreground: oklch(0.19 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.19 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0 0);
+  --primary: oklch(0.19 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.004 95);
+  --secondary-foreground: oklch(0.19 0 0);
+  --muted: oklch(0.955 0.004 95);
+  --muted-foreground: oklch(0.61 0.008 110);
+  --accent: oklch(0.962 0.026 158);
+  --accent-foreground: oklch(0.42 0.09 155);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.19 0 0 / 0.1);
+  --input: oklch(0.19 0 0 / 0.14);
+  --ring: oklch(0.62 0.14 152);
+  --chart-1: oklch(0.62 0.14 152);
+  --chart-2: oklch(0.72 0.1 190);
+  --chart-3: oklch(0.19 0 0);
+  --chart-4: oklch(0.7 0.06 110);
+  --chart-5: oklch(0.85 0.06 210);
+  --sidebar: oklch(0.973 0.003 95);
+  --sidebar-foreground: oklch(0.19 0 0);
+  --sidebar-primary: oklch(0.19 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.962 0.026 158);
+  --sidebar-accent-foreground: oklch(0.42 0.09 155);
+  --sidebar-border: oklch(0.19 0 0 / 0.1);
+  --sidebar-ring: oklch(0.62 0.14 152);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 155);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.1 200);
+  --chart-5: oklch(0.645 0.15 210);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 155);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overscroll-behavior-x: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+  /* Crisp, consistent focus states for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    transition: outline-offset 120ms ease;
+  }
+  ::selection {
+    background: oklch(0.77 0.17 156 / 0.35);
+    color: oklch(0.19 0 0);
+  }
+}
+
+/* ============ Motion (snappy: entrances 120-300ms) ============ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes overlay-in {
+  from {
+    background-color: oklch(0.19 0 0 / 0);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    background-color: oklch(0.19 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+@keyframes overlay-out {
+  from {
+    background-color: oklch(0.19 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  to {
+    background-color: oklch(0.19 0 0 / 0);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+}
+/* Typing indicator: quiet opacity pulse, no bouncing */
+@keyframes typing-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-pulse 1s ease-in-out infinite;
+}
+
+/* Status ping: one quiet expanding ripple, then gone */
+@keyframes dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping {
+  position: relative;
+}
+.ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+.animate-scale-in {
+  animation: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-bubble-in {
+  animation: bubble-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger helpers: children settle 30ms apart */
+.stagger > * {
+  animation: fade-up 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0s; }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(6) { animation-delay: 150ms; }
+.stagger > *:nth-child(7) { animation-delay: 180ms; }
+.stagger > *:nth-child(8) { animation-delay: 210ms; }
+
+.stagger-rows > * {
+  animation: fade-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger-rows > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-rows > *:nth-child(2) { animation-delay: 30ms; }
+.stagger-rows > *:nth-child(3) { animation-delay: 60ms; }
+.stagger-rows > *:nth-child(4) { animation-delay: 90ms; }
+.stagger-rows > *:nth-child(5) { animation-delay: 120ms; }
+.stagger-rows > *:nth-child(6) { animation-delay: 150ms; }
+.stagger-rows > *:nth-child(7) { animation-delay: 180ms; }
+.stagger-rows > *:nth-child(8) { animation-delay: 210ms; }
+.stagger-rows > *:nth-child(9) { animation-delay: 240ms; }
+.stagger-rows > *:nth-child(10) { animation-delay: 270ms; }
+.stagger-rows > *:nth-child(11) { animation-delay: 300ms; }
+.stagger-rows > *:nth-child(12) { animation-delay: 330ms; }
+.stagger-rows > *:nth-child(n + 13) { animation-delay: 360ms; }
+
+/* Bigger hit areas: interactive region stretches beyond the visual bounds */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+/* ============ Micro-interaction polish ============ */
+button:not([disabled]),
+[role="button"]:not([disabled]),
+[role="tab"]:not([disabled]) {
+  cursor: pointer;
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+button:not([disabled]):active,
+[role="button"]:not([disabled]):active,
+[role="tab"]:not([disabled]):active {
+  transform: scale(0.98);
+}
+/* Typing indicator pauses while a button is pressed */
+button:not([disabled]):active .typing-dot {
+  animation-play-state: paused;
+}
+
+/* ============ Surfaces ============ */
+/* Quiet glass for the sticky header / bottom nav */
+.glass {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+}
+
+/* Sticky header picks up elevation once the page scrolls */
+.scroll-elevate {
+  transition:
+    box-shadow 220ms var(--ease-auto),
+    border-color 220ms var(--ease-auto),
+    background-color 220ms var(--ease-auto);
+}
+.scroll-elevate[data-scrolled="true"] {
+  border-color: oklch(0.19 0 0 / 0.12);
+  box-shadow: 0 8px 24px -20px oklch(0.19 0 0 / 0.3);
+}
+
+/* Modal overlay */
+.overlay-dark[data-state="open"] {
+  animation: overlay-in 200ms var(--ease-auto) both;
+}
+.overlay-dark[data-state="closed"] {
+  animation: overlay-out 160ms var(--ease-auto) both;
+}
+.overlay-dark {
+  background: oklch(0.19 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Reference backdrop: warm paper with a fine dot grid, two barely-visible
+   color washes and a real film-grain layer (SVG feTurbulence) so the surface
+   reads as textured paper instead of flat paint. */
+.grain-wash {
+  background-color: var(--color-cream-light);
+  background-image:
+    radial-gradient(oklch(0.19 0 0 / 0.05) 1px, transparent 1.2px),
+    radial-gradient(150% 62% at 10% -6%, oklch(0.77 0.17 156 / 0.1), transparent 60%),
+    radial-gradient(100% 46% at 96% 0%, oklch(0.72 0.1 190 / 0.07), transparent 56%),
+    radial-gradient(80% 40% at 50% 112%, oklch(0.955 0.012 140 / 0.14), transparent 62%);
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+}
+.grain-wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.048;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Hand-drawn oval that wraps the highlighted word in the page headline */
+.scribble {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.scribble > svg {
+  position: absolute;
+  top: -22%;
+  left: -5%;
+  width: 110%;
+  height: 146%;
+  overflow: visible;
+  pointer-events: none;
+}
+.scribble > svg > path {
+  fill: none;
+  stroke: oklch(0.62 0.14 152 / 0.75);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+/* Keyboard hint chip */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border: 1px solid oklch(0.19 0 0 / 0.14);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  background: oklch(0.985 0 0);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: oklch(0.46 0.008 110);
+}
+
+/* ============ Buttons (.btn-x, restyled with quiet depth) ============ */
+.btn-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-auto),
+    border-color 140ms var(--ease-auto),
+    color 140ms var(--ease-auto),
+    box-shadow 140ms var(--ease-auto);
+}
+.btn-x__icon {
+  display: inline-flex;
+  align-items: center;
+}
+.btn-x--accent {
+  background: oklch(0.19 0 0);
+  color: oklch(1 0 0);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.09),
+    0 1px 2px oklch(0.19 0 0 / 0.25);
+}
+.btn-x--accent:hover:not(:disabled) {
+  background: oklch(0.27 0 0);
+}
+.btn-x--lime {
+  background: oklch(0.77 0.17 156);
+  color: oklch(0.19 0 0);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.28),
+    0 1px 2px oklch(0.19 0 0 / 0.12);
+}
+.btn-x--lime:hover:not(:disabled) {
+  background: oklch(0.72 0.155 154);
+}
+.btn-x--ghost {
+  border-color: oklch(0.19 0 0 / 0.14);
+  background: oklch(1 0 0);
+  color: oklch(0.19 0 0);
+  box-shadow: 0 1px 1.5px oklch(0.19 0 0 / 0.05);
+}
+.btn-x--ghost:hover:not(:disabled) {
+  background: oklch(1 0 0);
+  border-color: oklch(0.19 0 0 / 0.26);
+  box-shadow: 0 2px 6px -2px oklch(0.19 0 0 / 0.14);
+}
+.btn-x:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============ UX details ============ */
+
+/* No theme flash (part 2): pin the color scheme so UA chrome renders light
+   from the very first frame. */
+:root {
+  color-scheme: light;
+}
+
+/* Scroll margin: hash targets stop below the sticky header. */
+html {
+  scroll-behavior: smooth;
+}
+[id] {
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 2rem;
+}
+
+/* ============ Custom scrollbars for long lists ============ */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.19 0 0 / 0.22) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(0.19 0 0 / 0.22);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.54 0.115 155 / 0.5);
+  background-clip: content-box;
+}
+
+/* ============ Chat surface ============ */
+.chat-pattern {
+  background-color: oklch(0.955 0.004 95);
+  background-image:
+    radial-gradient(oklch(0.19 0 0 / 0.04) 1px, transparent 1px),
+    radial-gradient(oklch(0.19 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Chat bubble tails */
+.bubble-out::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: inherit;
+  border-radius: 0 2px 0 0;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

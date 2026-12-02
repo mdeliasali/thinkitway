@@ -1,0 +1,33 @@
+# Build-context exclusions for the WhatsApp AI Support Console image.
+# Keep package-lock.json, src/, prisma/, public/ and the Next/Tailwind configs
+# INSIDE the context — the build needs them.
+
+# dependencies / build output
+node_modules
+.next
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# environment & data (never bake secrets or the live database)
+.env
+.env.*
+*.db
+db
+
+# local logs
+*.log
+dev.log
+server.log
+
+# scratch, demo and environment-harness material (not part of the app)
+agent-ctx
+.zscripts
+tests
+download
+examples
+mini-services
+tool-results
+.git
+
+# alternate package manager lockfile
+bun.lock

@@ -1,0 +1,28 @@
+# WhatsApp AI Support Console — single-service deployment.
+#
+# Usage:
+#   1. cp .env.example .env   (set ADMIN_PASSWORD, SESSION_SECRET, NEXT_PUBLIC_SITE_URL)
+#   2. docker compose up -d --build
+#   3. open http://localhost:3000  (sign in with your ADMIN_PASSWORD)
+#
+# The ./db volume holds the SQLite database file, so conversations survive
+# rebuilds and upgrades.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # Absolute path into the mounted volume below — overrides DATABASE_URL from
+      # .env, so the container always persists to ./db and never depends on how a
+      # relative SQLite path happens to be resolved inside the image.
+      DATABASE_URL: "file:/app/db/custom.db"
+      # NEXT_PUBLIC_SITE_URL is read from .env — set it to the public https://
+      # domain before `docker compose build` so page metadata points at the real
+      # origin (rebuild the image if you change it later).
+    volumes:
+      # Persistent SQLite storage (db/custom.db).
+      - ./db:/app/db
+    restart: unless-stopped

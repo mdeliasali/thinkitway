@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Render Blueprint — public demo (free plan)
+#
+# Use it from the Render dashboard:
+#   New +  ->  Blueprint  ->  connect the repository  ->  Apply
+#
+# How the free plan works here: Render has no persistent disk on the free
+# tier, so the SQLite file is created and seeded during the build and then
+# shipped with the deploy. Every sleep/restart resets the demo to the seeded
+# state — which is exactly what a public demo wants. For a real installation
+# with data that must survive redeploys, add a Disk, point DATABASE_URL at it
+# (for example file:/var/data/custom.db) and move `db:push` / `db:seed` into
+# the start command. See docs/DEPLOYMENT.md, section C.
+# ---------------------------------------------------------------------------
+
+services:
+  - type: web
+    name: wasc-demo
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm run db:push && npm run db:seed && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Resolved from the prisma/ folder by Prisma at build time and made
+      # absolute by scripts/start.mjs at runtime.
+      - key: DATABASE_URL
+        value: file:../db/custom.db
+      # Set these two in the Render form when the Blueprint is applied.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

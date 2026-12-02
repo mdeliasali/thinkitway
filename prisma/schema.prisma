@@ -1,0 +1,105 @@
+// WhatsApp AI Customer Support & Auto-Reply - Database Schema
+// Based on PRD v1.1
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// business_settings: Meta credentials (Embedded Signup / Manual), AI settings,
+// handoff keywords, away message, business context profile
+// ---------------------------------------------------------------------------
+model BusinessSettings {
+  id               String   @id @default("default")
+  businessName     String   @default("My Business")
+  businessAddress  String   @default("")
+  businessInfo     String   @default("") // payment / delivery / service policy
+  botTone          String   @default("Friendly") // Friendly | Professional | Concise
+  timezone         String   @default("Asia/Dhaka")
+
+  connectionMethod String   @default("MANUAL") // EMBEDDED_SIGNUP | MANUAL
+  metaAppId        String   @default("")
+  metaConfigId     String   @default("")
+
+  waPhoneNumberId  String   @default("")
+  waWabaId         String   @default("")
+  waDisplayPhone   String   @default("")
+  waAccessToken    String   @default("")
+  waVerifyToken    String   @default("")
+  connectionStatus String   @default("DISCONNECTED") // CONNECTED | DISCONNECTED | NEEDS_REAUTH
+  connectionNote   String   @default("")
+
+  aiProvider       String   @default("z-ai") // z-ai | openai | gemini
+  aiApiKey         String   @default("")
+  aiModel          String   @default("")
+  systemPrompt     String   @default("")
+
+  fallbackMessage  String   @default("Sorry, I do not have that information right now. A team member will follow up with you shortly. Type \"agent\" if you would like to talk to a human.")
+  handoffKeywords  String   @default("human, agent, support, operator, staff, person, মানুষ, এজেন্ট, সাপোর্ট")
+
+  awayMode         String   @default("AWAY_WITH_AI") // AWAY_WITH_AI | AWAY_ONLY
+  awayMessage      String   @default("We are currently outside of our working hours. Our team will reply to you as soon as we are back online. Thank you for your patience!")
+
+  updatedAt        DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// working_hours: day-of-week based schedule (0 = Sunday ... 6 = Saturday)
+// ---------------------------------------------------------------------------
+model WorkingHour {
+  id        String  @id @default(cuid())
+  dayOfWeek Int     @unique
+  isOpen    Boolean @default(true)
+  openTime  String  @default("09:00")
+  closeTime String  @default("18:00")
+}
+
+// ---------------------------------------------------------------------------
+// faqs: editable FAQ / answer library
+// ---------------------------------------------------------------------------
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  keywords  String   @default("") // comma separated tags/keywords
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// conversations: per-customer chat summary and current status
+// ---------------------------------------------------------------------------
+model Conversation {
+  id                 String    @id @default(cuid())
+  customerPhone      String
+  customerName       String    @default("")
+  status             String    @default("AI_ACTIVE") // AI_ACTIVE | HUMAN_HANDOFF | RESOLVED
+  source             String    @default("WHATSAPP") // WHATSAPP | SANDBOX
+  lastMessagePreview String    @default("")
+  lastMessageAt      DateTime  @default(now())
+  unreadCount        Int       @default(0)
+  createdAt          DateTime  @default(now())
+  messages           Message[]
+}
+
+// ---------------------------------------------------------------------------
+// messages: full chat history
+// ---------------------------------------------------------------------------
+model Message {
+  id             String      @id @default(cuid())
+  conversationId String
+  waMessageId    String      @default("")
+  senderType     String // CUSTOMER | AI | AGENT | SYSTEM
+  body           String
+  deliveryStatus String      @default("LOGGED") // SENT | FAILED | LOGGED | SANDBOX | NOT_CONFIGURED
+  createdAt      DateTime    @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+}
