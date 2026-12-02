@@ -26,6 +26,11 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Render sets HOSTNAME to the container hostname, which its proxy cannot
+      # reach. Next.js standalone binds to HOSTNAME when it is present, so bind
+      # the wildcard address instead.
+      - key: HOSTNAME
+        value: 0.0.0.0
       # Resolved from the prisma/ folder by Prisma at build time and made
       # absolute by scripts/start.mjs at runtime.
       - key: DATABASE_URL

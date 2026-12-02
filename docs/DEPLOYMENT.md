@@ -326,6 +326,8 @@ on platforms where you cannot run one-off commands; it is idempotent.
   *New + → Blueprint → connect the repo → Apply*, then fill in `ADMIN_PASSWORD` and
   `NEXT_PUBLIC_SITE_URL`. Render runs
   `npm ci && npm run db:push && npm run db:seed && npm run build` and starts with `npm start`.
+  The blueprint sets `HOSTNAME=0.0.0.0`; without it Render's container hostname wins and the
+  service answers `502` even though the process is running.
   The free plan has **no persistent disk**: the SQLite file is baked and seeded at build time,
   so a sleep/restart resets the demo to its seeded state (fine for a demo). For real data,
   switch to a paid instance, attach a **Disk** (e.g. `/var/data`), set
