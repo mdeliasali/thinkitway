@@ -77,6 +77,10 @@ npm run db:seed    # optional: adds 5 FAQs and 4 sample conversations
 npm run dev        # http://localhost:3000
 ```
 
+The same schema is also shipped as plain SQL in [`database/schema.sql`](./database/schema.sql)
+and [`database/seed.sql`](./database/seed.sql) for environments without Node. See
+[`docs/erd.md`](./docs/erd.md) for the ERD and backup instructions.
+
 Open <http://localhost:3000> — you are redirected to `/login`. The form asks only
 for the password you set as `ADMIN_PASSWORD` (there is no username field).
 

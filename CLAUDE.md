@@ -46,9 +46,12 @@ re-writes. This is **Next.js 16** — APIs differ from older versions (middlewar
 │   └── hooks/                    # use-mobile, use-toast
 ├── prisma/schema.prisma          # SQLite schema: BusinessSettings, WorkingHour, Faq,
 │                                 #   Conversation, Message
+├── database/schema.sql           # Plain-SQL mirror of prisma/schema.prisma
+├── database/seed.sql             # Plain-SQL demo seed (same data as prisma/seed.mjs)
 ├── db/custom.db                  # SQLite data file (DATABASE_URL)
 ├── public/                       # logo.svg, robots.txt
 ├── docs/DEPLOYMENT.md            # production deployment guide
+├── docs/erd.md                   # ERD, file locations, backup/restore
 ├── tests/                        # shell build/runtime scripts only (no JS test suite)
 ├── examples/, tool-results/, agent-ctx/, download/, mini-services/, scripts/
 │                                 # scratch, demo and packaging material — not app code

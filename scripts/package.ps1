@@ -24,6 +24,7 @@ $zip = Join-Path $dist "$name-v$version.zip"
 $include = @(
   "src",
   "prisma",
+  "database",
   "public",
   "scripts",
   "docs",

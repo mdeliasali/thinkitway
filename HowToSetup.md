@@ -87,6 +87,17 @@ never overwrites existing rows.
 Related scripts: `npm run db:generate` (regenerate the Prisma client), `npm run db:push`,
 `npm run db:seed`, `npm run db:reset` (drop, recreate and seed).
 
+If you prefer a plain SQLite client, the identical schema and demo data are in
+`database/schema.sql` and `database/seed.sql`:
+
+```bash
+sqlite3 db/custom.db < database/schema.sql
+sqlite3 db/custom.db < database/seed.sql
+```
+
+`docs/erd.md` documents the relationships and how to back up or restore the single
+database file.
+
 ---
 
 ## 5. Run it
