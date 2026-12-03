@@ -80,8 +80,14 @@ erDiagram
 
 `BusinessSettings`, `WorkingHour` and `Faq` stand alone. `Message` belongs to
 one `Conversation`; deleting a conversation deletes its messages through the
-`ON DELETE CASCADE` foreign key, and `Message.conversationId` is indexed for
-the chat view.
+`ON DELETE CASCADE` foreign key. `Message.conversationId` is indexed for the
+chat view, and `Conversation` is indexed on `status`, `customerPhone` and
+`lastMessageAt` for the inbox filters, contact lookup and sort order.
+
+There is no users or agents table: the product has one admin, authenticated by
+`ADMIN_PASSWORD` from the environment, and the session lives in a signed cookie.
+Sandbox runs are ordinary `Conversation` rows with `source = 'SANDBOX'`, which
+keeps simulated chats out of the live WhatsApp flow without a second schema.
 
 ## Where the file lives
 

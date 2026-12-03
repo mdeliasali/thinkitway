@@ -11,6 +11,11 @@
 --   npm run db:push
 --
 -- Both routes are safe: every statement below is idempotent (IF NOT EXISTS).
+--
+-- Table names follow the Prisma model names. The app has exactly one admin
+-- (password supplied through ADMIN_PASSWORD, never stored in SQLite), so there
+-- is intentionally no users/agents table. Sandbox conversations are stored in
+-- "Conversation" with source = 'SANDBOX', so they also need no separate table.
 
 PRAGMA foreign_keys = ON;
 
@@ -106,3 +111,12 @@ CREATE TABLE IF NOT EXISTS "Message" (
 
 CREATE INDEX IF NOT EXISTS "Message_conversationId_idx"
     ON "Message"("conversationId");
+
+CREATE INDEX IF NOT EXISTS "Conversation_status_idx"
+    ON "Conversation"("status");
+
+CREATE INDEX IF NOT EXISTS "Conversation_customerPhone_idx"
+    ON "Conversation"("customerPhone");
+
+CREATE INDEX IF NOT EXISTS "Conversation_lastMessageAt_idx"
+    ON "Conversation"("lastMessageAt");
